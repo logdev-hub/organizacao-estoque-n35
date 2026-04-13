@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Organizacao do Estoque no Local de Armazenagem</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body{
+      background: linear-gradient(180deg,#f5f9ff 0%, #eef5fb 100%);
+      font-family: Arial, Helvetica, sans-serif;
+      color:#1f2d3d;
+    }
+    .hero{
+      background: linear-gradient(135deg,#0d6efd,#4dabf7);
+      color:#fff;
+      border-radius:24px;
+      padding:32px;
+      box-shadow:0 12px 30px rgba(13,110,253,.18);
+    }
+    .card-aula{
+      background:#fff;
+      border:none;
+      border-radius:22px;
+      box-shadow:0 8px 24px rgba(20,40,80,.08);
+    }
+    .badge-aula{
+      display:inline-block;
+      background:#e8f1ff;
+      color:#0d4ea6;
+      padding:7px 14px;
+      border-radius:999px;
+      font-weight:700;
+      margin:4px 6px 0 0;
+      font-size:.9rem;
+    }
+    .bloco-etapa{
+      border-left:6px solid #0d6efd;
+      padding-left:14px;
+      margin-bottom:18px;
+    }
+    .formula{
+      background:#f8f9fa;
+      border:1px dashed #9cb8e8;
+      border-radius:14px;
+      padding:12px;
+      font-weight:700;
+    }
+    .caixa-ok{
+      background:#eaf7ee;
+      border-left:6px solid #198754;
+      border-radius:14px;
+      padding:14px;
+    }
+    .caixa-alerta{
+      background:#fff8e6;
+      border-left:6px solid #ffc107;
+      border-radius:14px;
+      padding:14px;
+    }
+    .caixa-info{
+      background:#eef6ff;
+      border-left:6px solid #0d6efd;
+      border-radius:14px;
+      padding:14px;
+    }
+    .exercicio{
+      background:#fbfdff;
+      border:1px solid #dbe9ff;
+      border-radius:18px;
+      padding:18px;
+      margin-bottom:16px;
+    }
+    h1,h2,h3,h4{
+      color:#133b75;
+    }
+    .table thead th{
+      background:#dcecff;
+    }
+    .pill{
+      display:inline-block;
+      padding:6px 12px;
+      border-radius:999px;
+      background:#eef4ff;
+      color:#164c9a;
+      font-weight:700;
+      margin:4px 6px 0 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container py-4 py-lg-5">
+
+    <section class="hero mb-4">
+      <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3">
+        <div>
+          <h1 class="display-6 fw-bold mb-3">Organizacao do estoque no local de armazenagem</h1>
+          <p class="lead mb-2">
+            Situacao de aprendizagem completa sobre localizacao, enderecamento de produtos, instalacoes e leiaute.
+          </p>
+          <div>
+            <span class="badge-aula">Aula de 40 minutos</span>
+            <span class="badge-aula">Storytelling logistico</span>
+            <span class="badge-aula">4 exemplos resolvidos</span>
+            <span class="badge-aula">3 exercicios finais</span>
+          </div>
+        </div>
+        <div class="bg-white text-primary rounded-4 p-3 p-lg-4 shadow-sm text-center">
+          <div class="fw-bold fs-5">Objetivo</div>
+          <div>Localizar</div>
+          <div>enderecar</div>
+          <div>dimensionar</div>
+          <div>organizar o fluxo</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card-aula p-4 mb-4">
+      <h2 class="fw-bold mb-3">O que voce vai aprender</h2>
+      <ul class="mb-0">
+        <li>Como definir localizacao logica e fisica dos produtos no armazem.</li>
+        <li>Como montar um padrao de enderecamento claro e rastreavel.</li>
+        <li>Como relacionar instalacoes e tipo de produto armazenado.</li>
+        <li>Como o leiaute impacta distancia percorrida, tempo e produtividade.</li>
+        <li>Quais pontos criticos devem ser monitorados para evitar falhas.</li>
+      </ul>
+    </section>
+
+    <section class="card-aula p-4 mb-4">
+      <h2 class="fw-bold mb-3">Storytelling da situacao de aprendizagem</h2>
+      <p>
+        A empresa <strong>Conecta Distribuicao</strong> cresceu rapidamente e passou a operar com mais SKUs,
+        mais pedidos fracionados e maior pressao por prazo de entrega.
+      </p>
+      <p>
+        O time percebeu sintomas claros de desorganizacao: operadores perdendo tempo para localizar itens,
+        erros de separacao por enderecos parecidos, ocupacao irregular das estruturas e corredores congestionados.
+      </p>
+      <p>
+        A supervisao decidiu revisar quatro frentes ao mesmo tempo:
+        <span class="pill">Localizacao</span>
+        <span class="pill">Enderecamento</span>
+        <span class="pill">Instalacoes</span>
+        <span class="pill">Leiaute</span>
+      </p>
+      <p class="mb-0">
+        Nos exemplos a seguir, voce vera como transformar esse problema em analise tecnica com calculos e tomada de decisao.
+      </p>
+    </section>
+
+    <section class="card-aula p-4 mb-4">
+      <h2 class="fw-bold mb-3">Conceitos-chave desta aula</h2>
+      <div class="table-responsive">
+        <table class="table table-bordered align-middle">
+          <thead>
+            <tr>
+              <th>Componente</th>
+              <th>Definicao pratica</th>
+              <th>Impacto operacional</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Localizacao de produtos</td>
+              <td>Posicionamento fisico dos itens por giro, risco, tamanho e frequencia de acesso</td>
+              <td>Reduz deslocamentos e melhora tempo de picking</td>
+            </tr>
+            <tr>
+              <td>Enderecamento</td>
+              <td>Codigo estruturado para identificar rua, modulo, nivel e posicao</td>
+              <td>Eleva rastreabilidade e reduz erro de separacao</td>
+            </tr>
+            <tr>
+              <td>Instalacoes</td>
+              <td>Tipo de estrutura fisica: porta-pallet, estante, bloco, area segregada</td>
+              <td>Define capacidade, seguranca e custo de armazenagem</td>
+            </tr>
+            <tr>
+              <td>Leiaute</td>
+              <td>Organizacao dos fluxos de recebimento, armazenagem, picking e expedicao</td>
+              <td>Melhora produtividade e evita gargalos</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card-aula p-4 mb-4">
+      <h2 class="fw-bold mb-3">Passo a passo geral de organizacao do estoque</h2>
+
+      <div class="bloco-etapa">
+        <h5 class="fw-bold">1. Mapear o perfil dos itens</h5>
+        <p class="mb-0">Classificar por giro (ABC), peso, volume, fragilidade e risco.</p>
+      </div>
+
+      <div class="bloco-etapa">
+        <h5 class="fw-bold">2. Definir zonas de armazenagem</h5>
+        <p class="mb-0">Separar areas para alto giro, baixo giro, quarentena, devolucao e itens especiais.</p>
+      </div>
+
+      <div class="bloco-etapa">
+        <h5 class="fw-bold">3. Padronizar o enderecamento</h5>
+        <p class="mb-0">Usar formato unico, por exemplo: Rua-Modulo-Nivel-Posicao.</p>
+      </div>
+
+      <div class="bloco-etapa">
+        <h5 class="fw-bold">4. Dimensionar instalacoes</h5>
+        <p class="mb-0">Calcular capacidade disponivel e taxa de ocupacao sem perder acessibilidade.</p>
+      </div>
+
+      <div class="bloco-etapa">
+        <h5 class="fw-bold">5. Ajustar leiaute e fluxo</h5>
+        <p class="mb-0">Reduzir cruzamento de rotas e aproximar itens de alto giro da expedicao.</p>
+      </div>
+
+      <div class="bloco-etapa mb-0">
+        <h5 class="fw-bold">6. Monitorar pontos criticos</h5>
+        <p class="mb-0">Acompanhar ocupacao, erros de endereco, tempos e incidentes de seguranca.</p>
+      </div>
+    </section>
+
+    <section class="card-aula p-4 mb-4">
+      <h2 class="fw-bold mb-3">Exemplo 1 - Enderecamento e taxa de ocupacao</h2>
+      <p>
+        O CD <strong>Rota Sul</strong> criou uma zona exclusiva para itens de alto giro com estrutura de porta-pallet.
+      </p>
+      <div class="caixa-info">
+        Dados da zona:<br>
+        - 3 ruas (A, B e C)<br>
+        - 8 modulos por rua<br>
+        - 4 niveis por modulo<br>
+        - 2 posicoes por nivel<br>
+        - 154 posicoes ocupadas no momento
+      </div>
+
+      <h4 class="fw-bold mt-4">Storytelling operacional</h4>
+      <p>
+        Antes da mudanca, os itens mais vendidos estavam espalhados em ruas distantes.
+        A equipe demorava para localizar caixas e o picking ficava instavel no horario de pico.
+      </p>
+
+      <h4 class="fw-bold">Passo a passo com calculos</h4>
+      <div class="formula mb-2">Capacidade total = 3 x 8 x 4 x 2 = 192 posicoes</div>
+      <div class="formula mb-2">Taxa de ocupacao = 154 / 192 x 100 = 80,21%</div>
+      <div class="formula mb-3">Endereco padrao de exemplo: A-03-02-01 (Rua A, Modulo 03, Nivel 02, Posicao 01)</div>
+
+      <div class="caixa-ok">
+        <strong>Leitura do resultado:</strong> com 80,21% de ocupacao, ainda ha margem para reposicao sem bloquear acessos.
+      </div>
+
+      <div class="caixa-alerta mt-3">
+        <strong>Pontos criticos:</strong>
+        evitar codigos ambiguos, revisar etiqueta fisica periodicamente e manter itens de alto giro proximos da area de separacao.
+      </div>
+    </section>
+
+    <section class="card-aula p-4 mb-4">
+      <h2 class="fw-bold mb-3">Exemplo 2 - Leiaute e reducao de deslocamento</h2>
+      <p>
+        A operacao de e-commerce do CD <strong>Ponto Rapido</strong> revisou o leiaute para diminuir caminhada no picking.
+      </p>
+      <div class="caixa-info">
+        Antes do ajuste:<br>
+        - Item A (alto giro): 210 picks/dia com 42 m por pick<br>
+        - Item B (medio giro): 90 picks/dia com 58 m por pick<br><br>
+        Depois do ajuste:<br>
+        - Item A: 24 m por pick<br>
+        - Item B: 50 m por pick
+      </div>
+
+      <h4 class="fw-bold mt-4">Storytelling operacional</h4>
+      <p>
+        A equipe reclamava de fadiga e atraso no fechamento da onda de expedicao.
+        O gestor aproximou os itens A da doca e manteve os itens B em zona intermediaria.
+      </p>
+
+      <h4 class="fw-bold">Passo a passo com calculos</h4>
+      <div class="formula mb-2">Distancia diaria antes = (210 x 42) + (90 x 58) = 14.040 m</div>
+      <div class="formula mb-2">Distancia diaria depois = (210 x 24) + (90 x 50) = 9.540 m</div>
+      <div class="formula mb-2">Reducao diaria = 14.040 - 9.540 = 4.500 m</div>
+      <div class="formula mb-2">Reducao percentual = 4.500 / 14.040 x 100 = 32,05%</div>
+      <div class="formula mb-3">Tempo economizado (75 m/min) = 4.500 / 75 = 60 min/dia</div>
+
+      <div class="caixa-ok">
+        <strong>Leitura do resultado:</strong> o novo leiaute economiza cerca de 1 hora por dia apenas no deslocamento de picking.
+      </div>
+
+      <div class="caixa-alerta mt-3">
+        <strong>Pontos criticos:</strong>
+        nao criar gargalo na doca, manter sinalizacao de fluxo e atualizar o mapa de rotas no treinamento da equipe.
+      </div>
+    </section>
+
+    <section class="card-aula p-4 mb-4">
+      <h2 class="fw-bold mb-3">Exemplo 3 - Instalacoes, capacidade e segregacao</h2>
+      <p>
+        O armazem <strong>Norte Mix</strong> precisou dimensionar uma nova area para produtos frageis e itens de limpeza.
+      </p>
+      <div class="caixa-info">
+        Dados do projeto:<br>
+        - Area total: 18 m x 10 m = 180 m2<br>
+        - Reserva para corredores e seguranca: 30%<br>
+        - Area util: 126 m2<br>
+        - Cada modulo de estante ocupa 0,72 m2<br>
+        - Cada modulo comporta 15 caixas
+      </div>
+
+      <h4 class="fw-bold mt-4">Storytelling operacional</h4>
+      <p>
+        Os itens estavam misturados e sem separacao por risco.
+        A supervisao decidiu criar zonas com estantes identificadas para melhorar controle e seguranca.
+      </p>
+
+      <h4 class="fw-bold">Passo a passo com calculos</h4>
+      <div class="formula mb-2">Modulos possiveis = 126 / 0,72 = 175 modulos</div>
+      <div class="formula mb-2">Capacidade total = 175 x 15 = 2.625 caixas</div>
+      <div class="formula mb-2">Demanda prevista = 2.100 caixas</div>
+      <div class="formula mb-3">Taxa de ocupacao prevista = 2.100 / 2.625 x 100 = 80%</div>
+
+      <div class="caixa-ok">
+        <strong>Leitura do resultado:</strong> a instalacao atende a demanda com margem operacional, sem ultrapassar ocupacao critica.
+      </div>
+
+      <div class="caixa-alerta mt-3">
+        <strong>Pontos criticos:</strong>
+        garantir compatibilidade de armazenagem, separar quimicos de frageis, respeitar limite de carga e manter ventilacao adequada.
+      </div>
+    </section>
+
+    <section class="card-aula p-4 mb-4">
+      <h2 class="fw-bold mb-3">Exemplo 4 - Reprojeto completo com profundidade (ABC + slotting + produtividade)</h2>
+      <p>
+        O CD <strong>Central Prisma</strong> passou por crescimento de mix e aumento de pedidos fracionados.
+        Mesmo com equipe completa, o SLA de separacao caiu por excesso de deslocamento e enderecos mal distribuidos.
+      </p>
+
+      <div class="caixa-info">
+        Diagnostico inicial:<br>
+        - 1.200 SKUs ativos<br>
+        - 20.000 picks por mes<br>
+        - Curva ABC de picking: A = 15.000 picks, B = 4.000 picks, C = 1.000 picks<br>
+        - Distancia media por pick (antes): A = 28 m, B = 46 m, C = 62 m
+      </div>
+
+      <h4 class="fw-bold mt-4">Storytelling operacional (cenario realista)</h4>
+      <p>
+        O time de operacao percebia que os itens A, mais vendidos, estavam em enderecos de reserva distantes
+        da area de consolidacao. O operador fazia muitas reposicoes cruzando corredores com empilhadeira e transpaleteira,
+        elevando risco de conflito de fluxo e atraso no fechamento de onda.
+      </p>
+      <p>
+        A lideranca decidiu fazer um reprojeto completo: redefinir zonas, revisar enderecamento,
+        separar instalacoes por funcao (picking, reserva e quarentena) e simular impacto em produtividade.
+      </p>
+
+      <h4 class="fw-bold">Passo a passo detalhado - parte 1 (diagnostico e zoneamento)</h4>
+      <div class="formula mb-2">Participacao dos picks A = 15.000 / 20.000 x 100 = 75%</div>
+      <div class="formula mb-2">Participacao dos picks B = 4.000 / 20.000 x 100 = 20%</div>
+      <div class="formula mb-3">Participacao dos picks C = 1.000 / 20.000 x 100 = 5%</div>
+
+      <div class="table-responsive mb-3">
+        <table class="table table-bordered align-middle">
+          <thead>
+            <tr>
+              <th>Zona proposta</th>
+              <th>Funcao</th>
+              <th>Tipo de instalacao</th>
+              <th>Regra principal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>ZP</td>
+              <td>Picking de alto giro</td>
+              <td>Flow rack + estante dinamica</td>
+              <td>Priorizar itens A com reposicao curta</td>
+            </tr>
+            <tr>
+              <td>ZR</td>
+              <td>Reserva</td>
+              <td>Porta-pallet</td>
+              <td>Reabastecer picking por gatilho minimo</td>
+            </tr>
+            <tr>
+              <td>ZQ</td>
+              <td>Quarentena</td>
+              <td>Area segregada e sinalizada</td>
+              <td>Bloquear saldo ate liberacao da qualidade</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4 class="fw-bold">Passo a passo detalhado - parte 2 (padrao de enderecamento)</h4>
+      <p>Padrao adotado: <strong>Zona-Rua-Modulo-Nivel-Posicao-Tipo</strong></p>
+      <div class="formula mb-2">Exemplo de picking: ZP-03-07-02-01-PK</div>
+      <div class="formula mb-2">Exemplo de reserva: ZR-09-04-03-02-RS</div>
+      <div class="formula mb-3">Exemplo de quarentena: ZQ-01-01-00-01-QT</div>
+
+      <div class="caixa-info mb-3">
+        Regra de governanca do endereco:<br>
+        - Todo SKU A deve ter endereco PK e RS vinculados<br>
+        - Endereco QT nao pode ser usado para separacao de pedido<br>
+        - Mudanca de endereco exige atualizacao simultanea em coletor e mapa visual
+      </div>
+
+      <h4 class="fw-bold">Passo a passo detalhado - parte 3 (simulacao de ganho no leiaute)</h4>
+      <p>Apos slotting, as novas distancias medias foram: A = 16 m, B = 34 m, C = 60 m.</p>
+      <div class="formula mb-2">Distancia mensal antes = (15.000 x 28) + (4.000 x 46) + (1.000 x 62) = 666.000 m</div>
+      <div class="formula mb-2">Distancia mensal depois = (15.000 x 16) + (4.000 x 34) + (1.000 x 60) = 436.000 m</div>
+      <div class="formula mb-2">Reducao mensal absoluta = 666.000 - 436.000 = 230.000 m</div>
+      <div class="formula mb-2">Reducao percentual = 230.000 / 666.000 x 100 = 34,53%</div>
+      <div class="formula mb-2">Tempo economizado (78 m/min) = 230.000 / 78 = 2.948,72 min/mes</div>
+      <div class="formula mb-3">Tempo economizado em horas = 2.948,72 / 60 = 49,15 h/mes</div>
+
+      <h4 class="fw-bold">Leitura gerencial dos resultados</h4>
+      <div class="caixa-ok mb-3">
+        <strong>Conclusao tecnica:</strong> o reprojeto combinando localizacao, enderecamento, instalacoes e leiaute
+        reduz o deslocamento em 34,53% e libera 49,15 horas por mes de atividade operacional.
+      </div>
+
+      <h4 class="fw-bold">Pontos criticos em nivel avancado</h4>
+      <div class="caixa-alerta">
+        <strong>Controles que nao podem faltar:</strong><br>
+        - revisar slotting no minimo mensalmente, pois curva ABC muda com sazonalidade<br>
+        - aplicar regra FEFO/FIFO conforme tipo de produto para nao trocar velocidade por vencimento<br>
+        - evitar ocupacao cronica acima de 85% na ZP para nao travar reposicao<br>
+        - travar enderecos QT no WMS para impedir separacao indevida<br>
+        - validar treinamento de leitura de endereco para reduzir erro humano em picos de demanda
+      </div>
+    </section>
+
+    <section class="card-aula p-4 mb-4">
+      <h2 class="fw-bold mb-3">Resumo de pontos criticos da tematica</h2>
+      <ul class="mb-0">
+        <li>Endereco sem padrao gera erro de localizacao e retrabalho.</li>
+        <li>Ocupacao acima de 85% tende a reduzir fluidez e aumentar risco de bloqueio.</li>
+        <li>Leiaute sem analise de fluxo aumenta distancia percorrida e custo operacional.</li>
+        <li>Instalacoes sem criterio de seguranca elevam risco de avaria e acidente.</li>
+        <li>Mapas e etiquetas desatualizados comprometem inventario e produtividade.</li>
+      </ul>
+    </section>
+
+    <section class="card-aula p-4">
+      <h2 class="fw-bold mb-3">Exercicios</h2>
+      <p>Resolva os 3 exercicios mostrando os calculos e a decisao tecnica solicitada.</p>
+
+      <div class="exercicio">
+        <h5 class="fw-bold">Exercicio 1 - Enderecamento e ocupacao</h5>
+        <p>
+          Uma zona de porta-pallet possui <strong>5 ruas</strong>, <strong>6 modulos por rua</strong>,
+          <strong>3 niveis por modulo</strong> e <strong>2 posicoes por nivel</strong>.
+          Atualmente existem <strong>132 posicoes ocupadas</strong>.
+        </p>
+        <p class="mb-0">
+          <strong>Pede-se:</strong> calcular a capacidade total, a taxa de ocupacao e escrever o endereco padrao
+          para um item localizado na Rua D, Modulo 04, Nivel 01, Posicao 02.
+        </p>
+      </div>
+
+      <div class="exercicio">
+        <h5 class="fw-bold">Exercicio 2 - Impacto do leiaute</h5>
+        <p>
+          Uma operacao faz <strong>260 picks por dia</strong>. A distancia media por pick caiu de <strong>36 m</strong>
+          para <strong>24 m</strong> apos reorganizacao do leiaute.
+        </p>
+        <p class="mb-0">
+          <strong>Pede-se:</strong> calcular a reducao de distancia por dia, a reducao em 20 dias e o tempo economizado
+          por dia considerando velocidade media de 80 m/min.
+        </p>
+      </div>
+
+      <div class="exercicio mb-0">
+        <h5 class="fw-bold">Exercicio 3 - Instalacoes e capacidade</h5>
+        <p>
+          Um setor de armazenagem mede <strong>14 m x 9 m</strong>. Do total, <strong>25%</strong> deve ficar livre para
+          corredores e seguranca. Cada modulo de estante ocupa <strong>1,5 m2</strong> e comporta <strong>12 caixas</strong>.
+          A demanda prevista e de <strong>600 caixas</strong>.
+        </p>
+        <p class="mb-0">
+          <strong>Pede-se:</strong> calcular area util, quantidade maxima de modulos, capacidade total em caixas,
+          taxa de ocupacao prevista e citar dois pontos criticos para manter a operacao estavel.
+        </p>
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>
